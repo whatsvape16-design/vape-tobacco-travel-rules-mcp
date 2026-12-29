@@ -1,6 +1,27 @@
 # Install Travel Rules MCP · 安装指南
 
-[English overview](README.md) · [中文说明](README.zh-CN.md) · [Online setup / 在线接入](https://2mlvape.com/travel-api/connect/?lang=zh) · [Releases / 版本下载](https://github.com/whatsvape16-design/2mlvape-travel-mcp/releases)
+[English overview](README.md) · [中文说明](README.zh-CN.md) · [Online setup / 在线接入](https://2mlvape.com/travel-api/connect/?lang=zh) · [Releases / 版本下载](https://github.com/whatsvape16-design/vape-tobacco-travel-rules-mcp/releases)
+
+<a id="marketplace"></a>
+## GitHub plugin marketplace · GitHub 插件市场
+
+Choose the plugin **or** direct MCP registration below. After adding the GitHub source, search for `vape-travel-rules` in the `2mlvape` marketplace. These commands require Git and a CLI with plugin support. They do not require inclusion in the vendors' default directories.
+
+插件与下方直接注册 MCP 二选一。安装 Git 和支持插件的 CLI 后，按客户端执行对应命令。第一步添加独立市场，第二步安装插件。也可以在添加市场后搜索插件名，确认来源为 2mlvape。重新开启会话后按第 2 节验证。
+
+**Codex**
+
+```sh
+codex plugin marketplace add https://github.com/whatsvape16-design/vape-tobacco-travel-rules-mcp.git && codex plugin add vape-travel-rules@2mlvape
+```
+
+**Claude Code**
+
+```sh
+claude plugin marketplace add https://github.com/whatsvape16-design/vape-tobacco-travel-rules-mcp.git && claude plugin install vape-travel-rules@2mlvape
+```
+
+If already registered, skip the first command. To uninstall the plugin use `codex plugin remove vape-travel-rules@2mlvape` or `claude plugin uninstall vape-travel-rules@2mlvape`. 已添加市场时只执行安装命令。插件卸载使用本段命令，后文的 MCP 移除命令仅适用于直接注册。
 
 ## 1. Choose a client · 选择客户端
 
@@ -17,7 +38,7 @@ Use an MCP client with remote Streamable HTTP support and HTTPS access. No API k
 
 ### macOS and Windows · 安装包
 
-Download [travel-rules-clients.zip](https://github.com/whatsvape16-design/2mlvape-travel-mcp/releases/latest/download/travel-rules-clients.zip) and [SHA256SUMS](https://github.com/whatsvape16-design/2mlvape-travel-mcp/releases/latest/download/SHA256SUMS) into the same folder. Compare hashes before extracting. Inspect the launcher and run only the file matching your installed CLI. If blocked by your OS, use the commands below.
+Download [travel-rules-clients.zip](https://github.com/whatsvape16-design/vape-tobacco-travel-rules-mcp/releases/latest/download/travel-rules-clients.zip) and [SHA256SUMS](https://github.com/whatsvape16-design/vape-tobacco-travel-rules-mcp/releases/latest/download/SHA256SUMS) into the same folder. Compare hashes before extracting. Inspect the launcher and run only the file matching your installed CLI. If blocked by your OS, use the commands below.
 
 先下载压缩包和校验文件，在下载目录核对 SHA-256，再解压。进入 clients 文件夹，检查脚本后双击对应文件。脚本调用已有 CLI 添加用户级服务，检测到同名配置会跳过。脚本未签名，系统拦截时请使用下方终端命令。
 

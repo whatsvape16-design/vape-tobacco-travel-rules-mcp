@@ -1,0 +1,21 @@
+{
+  "name": "vape-travel-rules",
+  "version": "1.0.1",
+  "description": "Compare vape, tobacco and nicotine customs rules, check travel routes and find official sources.",
+  "author": {
+    "name": "2MLVAPE",
+    "url": "https://2mlvape.com/travel-api/connect/"
+  },
+  "homepage": "https://2mlvape.com/travel-api/connect/",
+  "repository": "https://github.com/whatsvape16-design/vape-tobacco-travel-rules-mcp",
+  "license": "MIT",
+  "keywords": [
+    "vape",
+    "tobacco",
+    "travel",
+    "customs",
+    "nicotine",
+    "e-cigarettes",
+    "regulations"
+  ]
+}

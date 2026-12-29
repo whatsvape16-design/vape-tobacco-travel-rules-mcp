@@ -1,10 +1,18 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.2mlvape/travel-rules",
-  "title": "2MLVAPE Travel Rules",
-  "description": "Check tobacco and nicotine travel rules, compare destinations and trace official sources.",
-  "version": "1.0.0",
+  "title": "Vape & Tobacco Travel Rules by 2MLVAPE",
+  "description": "Compare vape, tobacco and nicotine customs rules, check travel routes and find official sources.",
+  "version": "1.0.1",
   "websiteUrl": "https://2mlvape.com/travel-api/connect/",
-  "repository": {"url":"https://github.com/whatsvape16-design/2mlvape-travel-mcp","source":"github"},
-  "remotes": [{"type":"streamable-http","url":"https://2mlvape.com/travel-api/mcp/"}]
+  "repository": {
+    "url": "https://github.com/whatsvape16-design/vape-tobacco-travel-rules-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://2mlvape.com/travel-api/mcp/"
+    }
+  ]
 }

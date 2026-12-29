@@ -1,0 +1,39 @@
+{
+  "name": "vape-travel-rules",
+  "version": "1.0.1",
+  "description": "Compare vape, tobacco and nicotine customs rules, check travel routes and find official sources.",
+  "author": {
+    "name": "2MLVAPE",
+    "url": "https://2mlvape.com/travel-api/connect/"
+  },
+  "homepage": "https://2mlvape.com/travel-api/connect/",
+  "repository": "https://github.com/whatsvape16-design/vape-tobacco-travel-rules-mcp",
+  "license": "MIT",
+  "keywords": [
+    "vape",
+    "tobacco",
+    "travel",
+    "customs",
+    "nicotine",
+    "e-cigarettes",
+    "regulations"
+  ],
+  "interface": {
+    "displayName": "Vape & Tobacco Travel Rules",
+    "shortDescription": "Check travel rules and find source links",
+    "longDescription": "Compare vape, tobacco and nicotine customs rules, check travel routes and find official sources. Check sales, possession and personal import separately. Suggest corrections for human review.",
+    "developerName": "2MLVAPE",
+    "category": "Productivity",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://2mlvape.com/travel-api/connect/",
+    "privacyPolicyURL": "https://github.com/whatsvape16-design/vape-tobacco-travel-rules-mcp/blob/main/PRIVACY.md",
+    "defaultPrompt": [
+      "Compare heated tobacco sales and personal import in Ireland and the UK. Cite each source.",
+      "Find primary sources on medicinal nicotine at entry to Kosovo."
+    ]
+  },
+  "mcpServers": "./.mcp.json"
+}

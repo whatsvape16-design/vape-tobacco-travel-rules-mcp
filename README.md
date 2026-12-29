@@ -1,6 +1,8 @@
-# 2MLVAPE Travel Rules MCP
+# Vape & Tobacco Travel Rules MCP by 2MLVAPE
 
-[中文文档](README.zh-CN.md) · [Installation / 安装指南](INSTALL.md) · [Try a live lookup](https://2mlvape.com/travel-api/connect/) · [Download client files](https://github.com/whatsvape16-design/2mlvape-travel-mcp/releases/latest/download/travel-rules-clients.zip)
+[MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/com.2mlvape%2Ftravel-rules/versions/latest) · [Plugin installation / 插件安装](INSTALL.md#marketplace) · [Privacy](PRIVACY.md) · [MIT](LICENSE)
+
+[中文文档](README.zh-CN.md) · [Installation / 安装指南](INSTALL.md) · [Try a live lookup](https://2mlvape.com/travel-api/connect/) · [Download client files](https://github.com/whatsvape16-design/vape-tobacco-travel-rules-mcp/releases/latest/download/travel-rules-clients.zip)
 
 Ask an AI assistant to compare travel restrictions on tobacco and nicotine products, trace a finding to its source, or flag a rule for editorial review. The hosted [Model Context Protocol](https://modelcontextprotocol.io/) server works over **Streamable HTTP** without an API key. No local PHP installation is needed to use it.
 
@@ -68,7 +70,7 @@ Do not send identities, booking details, medical records or credentials. Confirm
 
 See [local setup and tests](DEVELOPMENT.md). The repository contains the PHP MCP handler, shared submission handler, connection page, client templates and integration tests. It excludes the WordPress administration site, private queue, runtime secrets and data snapshots. Hosted data may change independently of a code release.
 
-Report reproducible client bugs through [Issues](https://github.com/whatsvape16-design/2mlvape-travel-mcp/issues) with the client version and redacted steps. Use the private correction form for regulatory evidence. For changes, submit a focused pull request with test results. Do not include private data, credentials or live submissions.
+Report reproducible client bugs through [Issues](https://github.com/whatsvape16-design/vape-tobacco-travel-rules-mcp/issues) with the client version and redacted steps. Use the private correction form for regulatory evidence. For changes, submit a focused pull request with test results. Do not include private data, credentials or live submissions.
 
 ## License
 

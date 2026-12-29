@@ -1,0 +1,9 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "travel-rules": {
+      "type": "streamable-http",
+      "url": "https://2mlvape.com/travel-api/mcp/"
+    }
+  }
+}

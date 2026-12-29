@@ -1,0 +1,14 @@
+{
+  "name": "2mlvape",
+  "owner": {
+    "name": "2MLVAPE"
+  },
+  "plugins": [
+    {
+      "name": "vape-travel-rules",
+      "source": "./plugins/vape-travel-rules",
+      "description": "Compare vape, tobacco and nicotine customs rules, check travel routes and find official sources.",
+      "version": "1.0.1"
+    }
+  ]
+}

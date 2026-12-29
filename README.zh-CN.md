@@ -1,6 +1,8 @@
-# 2MLVAPE 旅行法规 MCP
+# 电子烟与烟草旅行法规 MCP · 2MLVAPE
 
-[English](README.md) · [安装、验证与卸载](INSTALL.md) · [在线自测](https://2mlvape.com/travel-api/connect/?lang=zh) · [客户端安装包](https://github.com/whatsvape16-design/2mlvape-travel-mcp/releases/latest/download/travel-rules-clients.zip)
+[MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/com.2mlvape%2Ftravel-rules/versions/latest) · [Plugin installation / 插件安装](INSTALL.md#marketplace) · [Privacy](PRIVACY.md) · [MIT](LICENSE)
+
+[English](README.md) · [安装、验证与卸载](INSTALL.md) · [在线自测](https://2mlvape.com/travel-api/connect/?lang=zh) · [客户端安装包](https://github.com/whatsvape16-design/vape-tobacco-travel-rules-mcp/releases/latest/download/travel-rules-clients.zip)
 
 通过 Codex、Claude 等 AI 工具查询烟草及尼古丁产品旅行规定，比较多个目的地，核对法规原文，并向编辑提交纠错建议。托管服务使用 Streamable HTTP，无需 API Key，也无需在本机部署服务器。
 
