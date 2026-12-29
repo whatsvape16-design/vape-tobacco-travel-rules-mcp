@@ -1,0 +1,8 @@
+
+## Travel Rules MCP
+
+- [Client setup and test](https://2mlvape.com/travel-api/connect/)
+- [Streamable HTTP endpoint](https://2mlvape.com/travel-api/mcp/) (MCP POST, no sign-in, keep trailing slash)
+- [Codex, Claude Code, Cursor and VS Code configurations](https://2mlvape.com/travel-api/connect/travel-rules-clients.zip)
+
+Use get_travel_rules, compare_countries, check_travel_route or get_official_sources. Always verify dates, jurisdiction and source context. suggest_correction previews by default. Set confirm_submit only after explicit user approval of the specific suggestion and public URL. No personal information. A submission is private and pending, never evidence of a legal change.

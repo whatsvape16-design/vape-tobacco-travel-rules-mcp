@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Travel Rules MCP · 2MLVAPE</title><meta name="description" content="Connect Codex, Claude, Cursor and VS Code to travel rules and source links for 50 destinations.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7f5;color:#152f2e;font:16px/1.55 system-ui,sans-serif}main{max-width:930px;margin:0 auto;padding:24px 20px 60px}header,.line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{font-size:13px;font-weight:700;letter-spacing:2px}h1{font-size:clamp(34px,6vw,56px);letter-spacing:-.05em;line-height:1.12;margin:42px 0 14px}p{color:#44615d;margin:8px 0 16px}h2{font-size:22px;margin:28px 0 12px}button,.btn{font:600 14px system-ui;border:1px solid #b2c6c2;border-radius:9px;padding:10px 14px;color:#075d50;background:white;text-decoration:none;cursor:pointer;display:inline-block}button:hover,.btn:hover{border-color:#0d7865}a{color:#075d50}code{font-size:14px;overflow-wrap:anywhere}section{background:white;border-radius:17px;padding:20px;border:1px solid #dae4df;margin:14px 0}.hero{background:#103e39;color:white;padding:24px}.hero code{font-size:clamp(14px,2vw,18px)}.hero small{color:#a7e9d0;display:block;margin-bottom:12px}.hero button,.primary{background:#b7f6ce;color:#073d30;border-color:#b7f6ce}.primary{background:#075d50;color:white;border-color:#075d50}.commands{display:grid;grid-template-columns:1fr 1fr;gap:16px}.commands section{display:flex;flex-direction:column;margin:0;gap:15px}.commands code{padding:14px;border-radius:10px;background:#eff4f2;flex:1}dl{margin:0}dt{font:600 14px monospace;color:#06624f}dd{margin:4px 0 16px;color:#44615d}dd:last-child{margin-bottom:0}footer{font-size:14px;margin-top:24px}#result{font-size:14px}#result a{margin-right:8px}button:disabled{opacity:.6}@media(max-width:640px){.commands{grid-template-columns:1fr}section{padding:16px}}
+</style></head>
+<body><main>
+<header><span>2MLVAPE　/　MCP</span><button id="language">中文</button></header>
+<h1>Travel Rules MCP</h1>
+<p data-zh="查询 50 个目的地、7 类产品的旅行条规和原文。支持无密钥连接。">Explore travel rules and sources for 50 destinations and seven product groups. No API key needed.</p>
+<section class="hero"><small>STREAMABLE HTTP　·　POST</small><div class="line"><code id="url">https://2mlvape.com/travel-api/mcp/</code><button data-copy="url" data-zh="复制地址">Copy URL</button></div></section>
+<div class="line"><h2 data-zh="连接客户端">Connect a client</h2><a class="btn primary" href="./travel-rules-clients.zip" download data-zh="下载安装包和配置">Download installers &amp; configs</a></div>
+<p data-zh="安装对应 CLI 后，在下载包内双击对应的 .command（macOS）或 .cmd（Windows），或在终端执行下列命令。只选一种方式，完成后打开新会话。">With the CLI installed, launch the matching .command on macOS or .cmd on Windows, or run one command below. Start a new session after setup.</p>
+<div class="commands">
+<section><b>Codex</b><code id="codex">codex mcp add travel-rules --url https://2mlvape.com/travel-api/mcp/</code><button data-copy="codex" data-zh="复制 Codex 命令">Copy Codex command</button></section>
+<section><b>Claude Code</b><code id="claude">claude mcp add --transport http --scope user travel-rules https://2mlvape.com/travel-api/mcp/</code><button data-copy="claude" data-zh="复制 Claude Code 命令">Copy Claude Code command</button></section>
+</div>
+<section><b>Claude Desktop / Web</b><p data-zh="在连接器页面选择「添加自定义连接器」，粘贴上方地址，选择无需登录。工作区管理员可能限制添加。">In Connectors choose Add custom connector, paste the URL above and choose No sign-in. Workspace policy may restrict access.</p>
+<a class="btn" href="https://claude.ai/settings/connectors" data-zh="打开 Claude 连接器">Claude connectors ↗</a>
+<a class="btn" href="cursor://anysphere.cursor-deeplink/mcp/install?name=travel-rules&amp;config=eyJ1cmwiOiJodHRwczovLzJtbHZhcGUuY29tL3RyYXZlbC1hcGkvbWNwLyJ9" data-zh="在 Cursor 中安装">Install in Cursor</a> <a class="btn" href="vscode:mcp/install?%7B%22name%22%3A%22travel-rules%22%2C%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2F2mlvape.com%2Ftravel-api%2Fmcp%2F%22%7D" data-zh="在 VS Code 中安装">Install in VS Code</a></section>
+<div class="line"><h2 data-zh="五个工具">Five tools</h2><button id="test" data-zh="测试只读查询">Test live lookup</button></div>
+<div id="result" role="status"></div>
+<section><dl>
+<dt>get_travel_rules</dt><dd data-zh="查询国家、产品、具体行为及适用条件。">Find a rule by destination, product and action.</dd>
+<dt>compare_countries</dt><dd data-zh="对比 2 至 6 个目的地的同一项规则。">Compare the same rule across 2–6 destinations.</dd>
+<dt>check_travel_route</dt><dd data-zh="按出发地、最多 4 个中转点和目的地检查持有及入境规则。空侧转机单列。">Screen possession and entry at departure, up to four transit stops and arrival. Airside transfers are handled separately.</dd>
+<dt>get_official_sources</dt><dd data-zh="返回官方来源候选链接、原文定位信息和核查状态。">Retrieve government source candidates, available locators and verification status.</dd>
+<dt>suggest_correction</dt><dd data-zh="默认预览。仅在用户确认后向私有队列提交公开依据，不自动发布。请勿提供个人资料。">Preview a source-backed correction. Submit only with user approval for private review. No automatic publication. Never send personal data.</dd>
+</dl></section>
+<p data-zh="数据快照为 2026-12-29。未确认不代表允许。请核对官方原文、生效日及航空公司规定。">Snapshot dated 2026-12-29. Unknown does not imply permission. Check current law, dates and carrier policy.</p>
+<footer><a href="../llms.txt">Agent guide</a>　<a href="../openapi.json">OpenAPI</a>　<a href="../v1/catalog/">Catalog</a>　<a href="../correct/" data-zh="提交纠错">Correction form</a></footer>
+</main><script src="./connect.js"></script></body></html>

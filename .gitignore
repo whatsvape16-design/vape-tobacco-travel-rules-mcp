@@ -1,0 +1,17 @@
+**/.env*
+*.sqlite*
+*.db
+*.key
+*.pem
+salt
+travel-reviews-private/
+.DS_Store
+node_modules/
+__pycache__/
+*.zip
+*.log
+/travel-api/*.json
+/.codex/
+/.vscode/
+/.cursor/
+/.mcp.json

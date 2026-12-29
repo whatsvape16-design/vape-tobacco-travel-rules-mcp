@@ -1,0 +1,4 @@
+[mcp_servers.travel-rules]
+url = "https://2mlvape.com/travel-api/mcp/"
+startup_timeout_sec = 30
+tool_timeout_sec = 45
