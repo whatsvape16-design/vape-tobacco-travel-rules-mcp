@@ -10,7 +10,7 @@ try{
  const single={country:'XKX',product:'nrt',action:'personal_import'}
  const cases=[
  ['get_travel_rules',single,d=>d.status==='conditional'&&d.findings[0].sources[0].locator.includes('17')],
- ['compare_countries',{countries:['IRL','GBR'],product:'htp',action:'sale'},d=>d.summary.IRL==='prohibited'&&d.items.length===2],
+ ['compare_countries',{countries:['FRA','BGR'],product:'pouches',action:'personal_import'},d=>d.summary.FRA==='prohibited'&&d.items.length===2],
  ['check_travel_route',{origin:'CHN',transit:[{country:'IRL',mode:'airside'},{country:'FRA',mode:'enter_country'}],destination:'BGR',product:'pouches',transport:'air'},d=>d.stages[1].checks.length===1&&d.prohibition_alerts.length>=1&&d.clearance==='unconfirmed'],
  ['get_official_sources',single,d=>d.sources.some(x=>x.host==='gzk.rks-gov.net'&&x.url.startsWith('https://'))],
  ['suggest_correction',{...single,finding_id:'XKX.nrt.2',suggestion:'Check Article 12(9) and the applicable documents.',source_url:'https://gzk.rks-gov.net/ActDetail.aspx?ActID=106036'},d=>d.status==='preview'&&d.submitted===false],

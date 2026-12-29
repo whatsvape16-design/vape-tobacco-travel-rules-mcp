@@ -21,4 +21,6 @@ Open Connectors, Add custom connector, paste the URL above and select No sign-in
 
 ## Use and privacy
 
-Try asking for evidence on Kosovo medicinal nicotine at entry or compare sales versus entry for Irish heated tobacco. Verify official URLs and specific exceptions. No travel clearance is issued. The service receives tool arguments. Send only country and product codes and public facts, no personal data. The correction tool returns a preview unless confirm_submit is true. Send only after the user approves the exact correction. Suggestions go to a private editorial queue. Do not retry an ambiguous submission.
+Non-commercial research only. No procurement or evasion. [Terms](https://2mlvape.com/travel-api/terms/) · [Privacy](https://2mlvape.com/travel-api/privacy/)
+
+Try asking for evidence on Kosovo medicinal nicotine at entry or compare possession restrictions in France and Bulgaria. Verify official URLs and specific exceptions. No travel clearance is issued. The service receives tool arguments. Send only country and product codes and public facts, no personal data. The correction tool returns a preview unless confirm_submit is true. Send only after the user approves the exact correction. Suggestions go to a private editorial queue. Do not retry an ambiguous submission.

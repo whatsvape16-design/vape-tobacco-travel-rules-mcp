@@ -7,6 +7,10 @@ function definitions(array $cat):array {
     $leg=['type'=>'string','pattern'=>'^[A-Z]{3}$','description'=>'Three-letter country code. Uncovered countries are reported explicitly.'];
     $prod=['type'=>'string','enum'=>array_keys($cat['products']),'description'=>'htp is heated tobacco. snus contains tobacco. pouches are tobacco-free. nrt means medicinal nicotine.'];
     $act=['type'=>'string','enum'=>array_merge($cat['actions'],['classification','review'])];
+    $compare=['type'=>'string','enum'=>array_values(array_intersect($cat['actions'],[
+        'personal_import','possession','personal_use','public_use','carry_on','checked_baggage',
+        'in_flight_use','in_flight_charge','penalty'
+    ]))];
     $one=['country'=>$cc,'product'=>$prod,'action'=>$act];
     $stop=['type'=>'object','properties'=>['country'=>$leg,'mode'=>['type'=>'string','enum'=>['airside','enter_country','unknown']]],'required'=>['country','mode'],'additionalProperties'=>false];
     $forms=readData('openapi')['paths']['/v1/corrections/']['post']['requestBody']['content']['application/json']['schema']['properties'];
@@ -17,14 +21,14 @@ function definitions(array $cat):array {
           'inputSchema'=>['type'=>'object','properties'=>$props,'required'=>$req,'additionalProperties'=>false],
           'annotations'=>['title'=>$title,'readOnlyHint'=>$read,'destructiveHint'=>false,'idempotentHint'=>$read,'openWorldHint'=>!$read]];
     };
-    $add('get_travel_rules','Travel rules','Look up a destination and product. Specify action for a scoped answer. Omit it for all findings. Translate statement_zh with all exceptions. Do not infer entry from sale.',$one,['country','product']);
-    $add('compare_countries','Compare destinations','Compare the same product and action for 2 to 6 covered destinations. Preserve exceptions, unknowns and direct citations.',
-         ['countries'=>['type'=>'array','items'=>$cc,'minItems'=>2,'maxItems'=>6,'uniqueItems'=>true],'product'=>$prod,'action'=>$act],['countries','product','action']);
-    $add('check_travel_route','Route checks','Screen departure possession, ordered transit stops and destination entry and possession. An airside stop never counts as entry. Missing coverage, export rules, airline and route-specific limits require independent checks.',
+    $add('get_travel_rules','Travel rules','Look up a destination and product. Specify action for a scoped answer. Omit it for all findings. Translate statement_zh with all exceptions. Sales records describe restrictions only. Never infer entry rights or suggest retailers.',$one,['country','product']);
+    $add('compare_countries','Compare destinations','Compare travel restrictions in input order for 2 to 6 covered destinations. No sales comparisons or rankings. Preserve exceptions, unknowns and direct citations.',
+         ['countries'=>['type'=>'array','items'=>$cc,'minItems'=>2,'maxItems'=>6,'uniqueItems'=>true],'product'=>$prod,'action'=>$compare],['countries','product','action']);
+    $add('check_travel_route','Route checks','Flag risks for the supplied itinerary only. Never plan, optimize or recommend routes. Airside transit is unresolved. Missing coverage, export rules, airline and route-specific limits require independent checks.',
          ['origin'=>$leg,'transit'=>['type'=>'array','items'=>$stop,'maxItems'=>4],'destination'=>$leg,'product'=>$prod,'transport'=>['type'=>'string','enum'=>['air','land','sea','mixed','unknown']]],['origin','destination','product']);
     $add('get_official_sources','Original sources','Find primary-source candidates for a product and jurisdiction. Optional action or finding_id. Filters out unclassified hosts. A government domain alone does not prove currency or applicability.',
          $one+['finding_id'=>['type'=>'string','maxLength'=>85]],['country','product']);
-    $add('suggest_correction','Propose a correction','Preview by default. Include only public facts, no personal data. Submit only after approval. Requires an official HTTPS source. A receipt never changes the published law.',
+    $add('suggest_correction','Propose a correction','Preview by default. Include only public facts, no personal data. Submit only after approval. Requires HTTPS on a listed authority host. For a new authority use the correction form. A receipt never changes the published law.',
          $forms,['country','product','action','suggestion','source_url'],false);
     return $tools;
 }
@@ -65,6 +69,10 @@ function lookup(array $row,?string $act=null):array {
     $facts=[];
     foreach($row['findings'] as $f){
         if($act!==null&&$act!==$f['action'])continue;
+        $sources=$f['sources'];
+        $f['sources']=array_values(array_filter($sources,'authoritySource'));
+        $f['excluded_source_count']=count($sources)-count($f['sources']);
+        if(!$f['sources'])$f['source_warning']='No listed authority link. Independently verify this finding.';
         $f['correction_url']=correctionUrl($c,$p,$f['action'],$f['id']);
         $facts[]=$f;
     }
@@ -76,6 +84,11 @@ function lookup(array $row,?string $act=null):array {
     $r['findings']=$facts;
     return $r;
 }
+function authoritySource(array $source):bool {
+    $url=$source['url']??'';
+    return parse_url($url,PHP_URL_SCHEME)==='https'
+        && isset(SOURCE_HOSTS[strtolower(parse_url($url,PHP_URL_HOST)??'')]);
+}
 function originals(array $row,array $a):array {
     $out=[];$excluded=0;$matched=false;
     foreach($row['findings'] as $f){
@@ -83,8 +96,7 @@ function originals(array $row,array $a):array {
         if(isset($a['finding_id'])&&$a['finding_id']!==$f['id'])continue;
         $matched=true;
         foreach($f['sources'] as $s){
-            $host=strtolower(parse_url($s['url'],PHP_URL_HOST)??'');
-            if(!isset(SOURCE_HOSTS[$host])){$excluded++;continue;}
+            if(!authoritySource($s)){$excluded++;continue;}
             $out[]=['finding_id'=>$f['id'],'action'=>$f['action'],'role'=>$f['source_role'],'independent_sources_verified'=>$f['independent_sources_verified']??false]+$s;
         }
     }
@@ -110,16 +122,20 @@ function route(array $data,array $a):array {
         $actions=$entry?['personal_import','possession']:['possession'];
         if($row)foreach($actions as $act){
             $r=lookup($row,$act);
-            $check=['action'=>$act,'status'=>$r['status'],'correction_url'=>$r['correction_url'],'evidence'=>[]];
+            // Never reduce an itinerary to permission, quantities or a recommended alternative.
+            $statuses=array_column($r['findings'],'status');
+            $risk=in_array('prohibited',$statuses,true)?'prohibited':
+                (!$statuses || in_array('unknown',$statuses,true)?'unknown':'verify_conditions');
+            $check=['action'=>$act,'status'=>$risk,'correction_url'=>$r['correction_url'],'evidence'=>[]];
             foreach($r['findings'] as $f){
-                $check['evidence'][]=array_intersect_key($f,array_flip(['id','statement_zh','scope','entry_permission','source_role','independent_sources_verified','jurisdiction']))+['urls'=>array_column($f['sources'],'url')];
+                $check['evidence'][]=array_intersect_key($f,array_flip(['id','source_role','independent_sources_verified','jurisdiction']))+['urls'=>array_column($f['sources'],'url')];
             }
             $stage['checks'][]=$check;
-            if($r['status']==='prohibited')$alerts[]=['country'=>$cc,'stage'=>$mode,'action'=>$act,'warning'=>'Prohibition in the snapshot. Verify scope, dates and exceptions.'];
+            if($risk==='prohibited')$alerts[]=['country'=>$cc,'stage'=>$mode,'action'=>$act,'warning'=>'Prohibition in the snapshot. Verify scope, dates and exceptions.'];
         }
         $results[]=$stage;
     }
-    return ['product'=>$a['product'],'transport'=>$a['transport']??'unknown','stages'=>$results,'prohibition_alerts'=>$alerts,'clearance'=>'unconfirmed','limitations'=>'No route-wide clearance. Verify entry zone, age, quantities, transport mode, export, transit and carrier policy separately. Import records may address duty only.'];
+    return ['product'=>$a['product'],'transport'=>$a['transport']??'unknown','stages'=>$results,'prohibition_alerts'=>$alerts,'clearance'=>'unconfirmed','screening_only'=>true,'limitations'=>'Supplied itinerary only. No route recommendations or clearance. Review the cited provisions and exceptions with customs. Verify entry zone, age, quantities, transport mode, export, transit and carrier policy separately. Import records may address duty only.'];
 }
 function runTool(string $name,array $args,array $cat):never {
     $header=['snapshot'=>$cat['snapshot'],'api_version'=>$cat['schema_version'],'policy'=>CAUTION];
@@ -137,7 +153,6 @@ function runTool(string $name,array $args,array $cat):never {
     if(!$row)throw new InvalidArgumentException('No matching record.');
     if($name==='get_travel_rules')toolResult($header+lookup($row,$args['action']??null));
     if($name==='get_official_sources'){
-        require __DIR__.'/hosts.php';
         toolResult($header+originals($row,$args));
     }
     $submit=$args['confirm_submit']??false;
@@ -146,7 +161,9 @@ function runTool(string $name,array $args,array $cat):never {
     if(isset($args['finding_id'])&&!in_array($args['finding_id'],array_column($r['findings'],'id'),true))throw new InvalidArgumentException('Incorrect finding_id for the selected action.');
     $url=$args['source_url'];
     $host=parse_url($url,PHP_URL_HOST);
-    if(!filter_var($url,FILTER_VALIDATE_URL)||parse_url($url,PHP_URL_SCHEME)!=='https'||!$host||!str_contains($host,'.')||parse_url($url,PHP_URL_USER)!==null||filter_var($host,FILTER_VALIDATE_IP)||parse_url($url,PHP_URL_PORT)!==null)throw new InvalidArgumentException('Use a public HTTPS source URL without credentials.');
+    require_once ROOT.'/v1/corrections/safety.php';
+    if($issue=travel_content_error($args['suggestion'],$args['locator']??'',$url))throw new InvalidArgumentException($issue);
+    if(!isset(SOURCE_HOSTS[strtolower($host)]))throw new InvalidArgumentException('Unlisted authority. Use the private correction form for new public sources: '.API.'correct/');
     $form=correctionUrl($args['country'],$args['product'],$args['action'],$args['finding_id']??null);
     if(!$submit)toolResult(['status'=>'preview','submitted'=>false,'published'=>false,'form_url'=>$form,'proposal'=>$args,'next'=>'Review the source and proposed text. Only send confirm_submit=true with explicit approval.']);
     define('TML_INBOX',true);

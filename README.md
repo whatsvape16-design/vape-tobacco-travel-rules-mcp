@@ -1,6 +1,6 @@
 # Vape & Tobacco Travel Rules MCP by 2MLVAPE
 
-[MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/com.2mlvape%2Ftravel-rules/versions/latest) · [Plugin installation / 插件安装](INSTALL.md#marketplace) · [Privacy](PRIVACY.md) · [MIT](LICENSE)
+[MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/com.2mlvape%2Ftravel-rules/versions/latest) · [Plugin installation / 插件安装](INSTALL.md#marketplace) · [Terms](TERMS.md) · [Privacy](PRIVACY.md) · [MIT](LICENSE)
 
 [中文文档](README.zh-CN.md) · [Installation / 安装指南](INSTALL.md) · [Try a live lookup](https://2mlvape.com/travel-api/connect/) · [Download client files](https://github.com/whatsvape16-design/vape-tobacco-travel-rules-mcp/releases/latest/download/travel-rules-clients.zip)
 
@@ -26,7 +26,7 @@ claude mcp add --transport http --scope user travel-rules https://2mlvape.com/tr
 
 Start a new session. For Claude web and Desktop, Cursor, VS Code, Windows and macOS installers, see [setup and removal](INSTALL.md).
 
-> Compare heated tobacco sales and personal import in Ireland and the UK. Run a separate comparison for each action. Show the date, exceptions and original URLs. Label gaps as unknown.
+> Compare personal import restrictions for nicotine pouches in France and Bulgaria. Show the date, exceptions and original URLs. Label gaps as unknown.
 
 ## Tool reference
 
@@ -35,10 +35,16 @@ The JSON below is the **arguments** object for each MCP call. Discover current c
 | Tool | What to expect | Example arguments |
 |---|---|---|
 | `get_travel_rules` | Matching findings, evidence and correction links. Omit action for the full product record. | `{"country":"XKX","product":"nrt","action":"personal_import"}` |
-| `compare_countries` | Per-country results for one action in 2–6 distinct covered destinations. | `{"countries":["IRL","GBR"],"product":"htp","action":"sale"}` |
+| `compare_countries` | Travel restrictions for 2–6 destinations in input order. Sales, distance sales and advertising comparisons are disabled. | `{"countries":["FRA","BGR"],"product":"pouches","action":"personal_import"}` |
 | `check_travel_route` | Stage checks, prohibition alerts and unresolved issues. Up to four ordered stops. | `{"origin":"CHN","transit":[{"country":"IRL","mode":"airside"},{"country":"FRA","mode":"enter_country"}],"destination":"BGR","product":"pouches","transport":"air"}` |
 | `get_official_sources` | Candidate primary links and locators. Optionally filter by action or finding_id. | `{"country":"XKX","product":"nrt","action":"personal_import"}` |
 | `suggest_correction` | Preview by default. A confirmed proposal goes to a private queue. | See below. |
+
+### Non-commercial use
+
+The [hosted terms](https://2mlvape.com/travel-api/terms/) and [privacy notice](https://2mlvape.com/travel-api/privacy/) apply to the service. Do not recommend purchases, sellers, prices, concealment or routes to avoid controls. Never combine lookups into purchasing or enforcement rankings. Single-country sales records are legal context only.
+
+In v1.1.0 route checks return only risk flags (`prohibited`, `verify_conditions`, `unknown`), finding IDs and source references. They cannot determine clearance. Use the individual finding to verify all exceptions. MCP omits source links outside its HTTPS authority list. The underlying REST snapshot retains the full research record. For new authorities use the private correction form. Put URLs only in the source field.
 
 ### Data and interpretation
 

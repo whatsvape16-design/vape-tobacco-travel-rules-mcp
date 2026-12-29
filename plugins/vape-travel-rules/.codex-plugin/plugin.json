@@ -1,7 +1,7 @@
 {
   "name": "vape-travel-rules",
-  "version": "1.0.1",
-  "description": "Compare vape, tobacco and nicotine customs rules, check travel routes and find official sources.",
+  "version": "1.1.0",
+  "description": "Research tobacco and nicotine travel restrictions and official sources. Non-commercial use only.",
   "author": {
     "name": "2MLVAPE",
     "url": "https://2mlvape.com/travel-api/connect/"
@@ -20,8 +20,8 @@
   ],
   "interface": {
     "displayName": "Vape & Tobacco Travel Rules",
-    "shortDescription": "Check travel rules and find source links",
-    "longDescription": "Compare vape, tobacco and nicotine customs rules, check travel routes and find official sources. Check sales, possession and personal import separately. Suggest corrections for human review.",
+    "shortDescription": "Check travel restrictions",
+    "longDescription": "Review tobacco and nicotine travel restrictions and official sources. Flag risks on an existing itinerary. Suggest corrections for human review. No commerce, route planning or customs clearance.",
     "developerName": "2MLVAPE",
     "category": "Productivity",
     "capabilities": [
@@ -29,11 +29,12 @@
       "Write"
     ],
     "websiteURL": "https://2mlvape.com/travel-api/connect/",
-    "privacyPolicyURL": "https://github.com/whatsvape16-design/vape-tobacco-travel-rules-mcp/blob/main/PRIVACY.md",
+    "privacyPolicyURL": "https://2mlvape.com/travel-api/privacy/",
     "defaultPrompt": [
-      "Compare heated tobacco sales and personal import in Ireland and the UK. Cite each source.",
+      "Compare personal import restrictions on nicotine pouches in France and Bulgaria. Cite official sources.",
       "Find primary sources on medicinal nicotine at entry to Kosovo."
-    ]
+    ],
+    "termsOfServiceURL": "https://2mlvape.com/travel-api/terms/"
   },
   "mcpServers": "./.mcp.json"
 }

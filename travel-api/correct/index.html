@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
+<title>Suggest a correction · 2MLVAPE Travel</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f3;color:#17352e;font:16px/1.5 system-ui,sans-serif}
+main{max-width:780px;margin:32px auto;padding:0 16px}header{display:flex;align-items:center;justify-content:space-between;letter-spacing:1.3px;font-size:13px}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.1;letter-spacing:-1px;margin:28px 0 12px}
+form,section{background:white;border:1px solid #d4e1dc;border-radius:18px;padding:clamp(16px,4vw,32px);margin-top:20px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}label{display:block;font-size:14px;font-weight:600}
+input,textarea,select,button{font:inherit;font-size:16px;border-radius:9px;padding:11px;border:1px solid #a6bcb3;background:white;color:inherit}
+input,textarea,select{width:100%;min-width:0;margin-top:6px;font-weight:400}button{cursor:pointer}#send{background:#075e50;color:white;font-weight:650;width:100%;border:none;padding:14px}
+button:disabled{opacity:.6}#current{white-space:pre-line;background:#ebf6f2;border-left:3px solid #17816d;padding:14px;font-size:14px;overflow-wrap:anywhere}
+label.full{margin-top:16px}small,p{color:#405e54}a{color:#006251}#error{color:#a12414}#lang{font-size:14px;padding:6px 13px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}main{margin-top:16px}}
+</style>
+<main><header><b>2MLVAPE　/　TRAVEL</b><button id="lang">中文</button></header>
+<h1 id="title">Suggest a correction</h1><p id="intro"></p>
+<form id="form"><div class="grid">
+<label><span id="lcountry"></span><select id="country" name="country" required></select></label>
+<label><span id="lproduct"></span><select id="product" name="product" required></select></label>
+<label><span id="laction"></span><select id="action" name="action" required></select></label>
+<label><span id="lid"></span><select id="finding" name="finding_id"></select></label></div>
+<p id="current" aria-live="polite"></p><a id="record" target="_blank" rel="noopener"></a>
+<label class="full"><span id="lnote"></span><textarea id="note" name="suggestion" rows="5" minlength="10" maxlength="1800" required></textarea></label>
+<label class="full"><span id="lurl"></span><input type="url" name="source_url" placeholder="https://" pattern="https://.+" maxlength="2048" required></label>
+<div class="grid"><label class="full"><span id="lloc"></span><input name="locator" maxlength="180"></label>
+<label class="full"><span id="ldate"></span><input name="effective_date" type="date"></label></div>
+<input type="text" hidden name="website" tabindex="-1" autocomplete="off">
+<nav aria-label="Service policies"><a href="../terms/">Terms · 服务条款</a>　<a href="../privacy/">Privacy · 隐私说明</a></nav><p><small id="privacy"></small></p><p role="alert" id="error"></p><button id="send" type="submit" disabled>Submit for review</button></form>
+<section hidden id="done" tabindex="-1"><h2 id="thanks"></h2><strong id="receipt"></strong><p id="pending"></p><a href="./" id="another"></a></section>
+<noscript>Enable JavaScript to load rule codes and submit this form.</noscript></main>
+<script src="./form.js?v=110"></script></html>

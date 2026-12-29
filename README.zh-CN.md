@@ -1,6 +1,6 @@
 # 电子烟与烟草旅行法规 MCP · 2MLVAPE
 
-[MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/com.2mlvape%2Ftravel-rules/versions/latest) · [Plugin installation / 插件安装](INSTALL.md#marketplace) · [Privacy](PRIVACY.md) · [MIT](LICENSE)
+[MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/com.2mlvape%2Ftravel-rules/versions/latest) · [Plugin installation / 插件安装](INSTALL.md#marketplace) · [服务条款](TERMS.md) · [隐私说明](PRIVACY.md) · [MIT](LICENSE)
 
 [English](README.md) · [安装、验证与卸载](INSTALL.md) · [在线自测](https://2mlvape.com/travel-api/connect/?lang=zh) · [客户端安装包](https://github.com/whatsvape16-design/vape-tobacco-travel-rules-mcp/releases/latest/download/travel-rules-clients.zip)
 
@@ -24,7 +24,13 @@ claude mcp add --transport http --scope user travel-rules https://2mlvape.com/tr
 
 新建会话后试着提问：
 
-> 分别比较爱尔兰和英国的加热烟销售及个人携带入境规定。按国家、行为分列结果，保留例外、核查日期、官方原文链接和条款位置。没有直接证据时标注未知。
+> 比较法国和保加利亚对个人携带无烟草尼古丁袋入境的限制。按国家、行为分列结果，保留例外、核查日期、官方原文链接和条款位置。没有直接证据时标注未知。
+
+## 使用范围
+
+[在线条款](https://2mlvape.com/travel-api/terms/)和[隐私说明](https://2mlvape.com/travel-api/privacy/)适用于托管服务。仅供非商业合规研究。不得推荐卖家、报价、购买渠道或逃避检查的路线，也不得拼接多次查询生成购买或通关排名。
+
+从 1.1.0 起，跨国比较仅支持旅行限制，单国仍可查阅销售法规。路线仅返回风险、证据编号及来源，不再显示额度和条文正文。需另核对原文与例外。MCP 引用仅展示候选主管机关名单中的 HTTPS 链接，REST 保留完整研究记录。新增机关域名请使用网页纠错表单。
 
 ## 五个工具
 

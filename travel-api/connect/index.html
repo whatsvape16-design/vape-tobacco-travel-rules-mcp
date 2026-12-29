@@ -1,15 +1,17 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Travel Rules MCP · 2MLVAPE</title><meta name="description" content="Connect Codex, Claude, Cursor and VS Code to travel rules and source links for 50 destinations.">
+<meta name="referrer" content="no-referrer"><title>Travel Rules MCP · 2MLVAPE</title><meta name="description" content="Connect Codex, Claude, Cursor and VS Code to travel rules and source links for 50 destinations.">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4f7f5;color:#152f2e;font:16px/1.55 system-ui,sans-serif}main{max-width:930px;margin:0 auto;padding:24px 20px 60px}header,.line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{font-size:13px;font-weight:700;letter-spacing:2px}h1{font-size:clamp(34px,6vw,56px);letter-spacing:-.05em;line-height:1.12;margin:42px 0 14px}p{color:#44615d;margin:8px 0 16px}h2{font-size:22px;margin:28px 0 12px}button,.btn{font:600 14px system-ui;border:1px solid #b2c6c2;border-radius:9px;padding:10px 14px;color:#075d50;background:white;text-decoration:none;cursor:pointer;display:inline-block}button:hover,.btn:hover{border-color:#0d7865}a{color:#075d50}code{font-size:14px;overflow-wrap:anywhere}section{background:white;border-radius:17px;padding:20px;border:1px solid #dae4df;margin:14px 0}.hero{background:#103e39;color:white;padding:24px}.hero code{font-size:clamp(14px,2vw,18px)}.hero small{color:#a7e9d0;display:block;margin-bottom:12px}.hero button,.primary{background:#b7f6ce;color:#073d30;border-color:#b7f6ce}.primary{background:#075d50;color:white;border-color:#075d50}.commands{display:grid;grid-template-columns:1fr 1fr;gap:16px}.commands section{display:flex;flex-direction:column;margin:0;gap:15px}.commands code{padding:14px;border-radius:10px;background:#eff4f2;flex:1}dl{margin:0}dt{font:600 14px monospace;color:#06624f}dd{margin:4px 0 16px;color:#44615d}dd:last-child{margin-bottom:0}footer{font-size:14px;margin-top:24px}#result{font-size:14px}#result a{margin-right:8px}button:disabled{opacity:.6}@media(max-width:640px){.commands{grid-template-columns:1fr}section{padding:16px}}
 </style></head>
 <body><main>
 <header><span>2MLVAPE　/　MCP</span><button id="language">中文</button></header>
-<h1>Travel Rules MCP</h1>
+<h1 data-zh="烟草与尼古丁旅行法规查询">Tobacco &amp; nicotine travel rules</h1>
+<nav aria-label="Service policies"><a href="../terms/">Terms · 服务条款</a>　<a href="../privacy/">Privacy · 隐私说明</a></nav>
+<p data-zh="2MLVAPE 运营的独立法规资料页，仅限非商业研究。这里不提供购买渠道、报价、路线推荐或通关保证。查询结果不构成法律意见。">An independent research service operated by 2MLVAPE for non-commercial use. No purchasing, quotes, route recommendations or clearance. Results do not constitute legal advice.</p>
 <p data-zh="查询 50 个目的地、7 类产品的旅行条规和原文。支持无密钥连接。">Explore travel rules and sources for 50 destinations and seven product groups. No API key needed.</p>
 <section class="hero"><small>STREAMABLE HTTP　·　POST</small><div class="line"><code id="url">https://2mlvape.com/travel-api/mcp/</code><button data-copy="url" data-zh="复制地址">Copy URL</button></div></section>
-<div class="line"><h2 data-zh="连接客户端">Connect a client</h2><a class="btn primary" href="./travel-rules-clients.zip" download data-zh="下载安装包和配置">Download installers &amp; configs</a></div>
+<div class="line"><h2 data-zh="连接客户端">Connect a client</h2><a class="btn primary" href="./travel-rules-clients-v1.1.0.zip" download data-zh="下载安装包和配置">Download installers &amp; configs</a></div>
 <p data-zh="安装对应 CLI 后，在下载包内双击对应的 .command（macOS）或 .cmd（Windows），或在终端执行下列命令。只选一种方式，完成后打开新会话。">With the CLI installed, launch the matching .command on macOS or .cmd on Windows, or run one command below. Start a new session after setup.</p>
 <div class="commands">
 <section><b>Codex</b><code id="codex">codex mcp add travel-rules --url https://2mlvape.com/travel-api/mcp/</code><button data-copy="codex" data-zh="复制 Codex 命令">Copy Codex command</button></section>
@@ -22,11 +24,11 @@
 <div id="result" role="status"></div>
 <section><dl>
 <dt>get_travel_rules</dt><dd data-zh="查询国家、产品、具体行为及适用条件。">Find a rule by destination, product and action.</dd>
-<dt>compare_countries</dt><dd data-zh="对比 2 至 6 个目的地的同一项规则。">Compare the same rule across 2–6 destinations.</dd>
-<dt>check_travel_route</dt><dd data-zh="按出发地、最多 4 个中转点和目的地检查持有及入境规则。空侧转机单列。">Screen possession and entry at departure, up to four transit stops and arrival. Airside transfers are handled separately.</dd>
+<dt>compare_countries</dt><dd data-zh="按输入顺序对比 2 至 6 个目的地的旅行限制，不比较销售或广告。">Compare travel restrictions in 2–6 places in input order. Sales and advertising comparisons are disabled.</dd>
+<dt>check_travel_route</dt><dd data-zh="按出发地、最多 4 个中转点和目的地检查持有及入境规则。仅提示风险和待核实项目，不规划路线。">Screen possession and entry at departure, up to four transit stops and arrival. Only flags risks and gaps on the supplied itinerary.</dd>
 <dt>get_official_sources</dt><dd data-zh="返回官方来源候选链接、原文定位信息和核查状态。">Retrieve government source candidates, available locators and verification status.</dd>
 <dt>suggest_correction</dt><dd data-zh="默认预览。仅在用户确认后向私有队列提交公开依据，不自动发布。请勿提供个人资料。">Preview a source-backed correction. Submit only with user approval for private review. No automatic publication. Never send personal data.</dd>
 </dl></section>
 <p data-zh="数据快照为 2026-12-29。未确认不代表允许。请核对官方原文、生效日及航空公司规定。">Snapshot dated 2026-12-29. Unknown does not imply permission. Check current law, dates and carrier policy.</p>
-<footer><a href="../llms.txt">Agent guide</a>　<a href="../openapi.json">OpenAPI</a>　<a href="../v1/catalog/">Catalog</a>　<a href="../correct/" data-zh="提交纠错">Correction form</a></footer>
+<footer><a href="https://github.com/whatsvape16-design/vape-tobacco-travel-rules-mcp" rel="noreferrer">GitHub</a>　<a href="../llms.txt">Agent guide</a>　<a href="../openapi.json">OpenAPI</a>　<a href="../v1/catalog/">Catalog</a>　<a href="../correct/" data-zh="提交纠错">Correction form</a></footer>
 </main><script src="./connect.js"></script></body></html>

@@ -23,8 +23,8 @@ function travel_insert(mixed $body):void {
     $note=$body['suggestion']??'';$url=$body['source_url']??'';$loc=$body['locator']??'';$day=$body['effective_date']??'';
     if(mb_strlen($note)<10||mb_strlen($note)>1800||mb_strlen($loc)>180)travel_invalid('Use 10–1800 characters for the proposal and up to 180 for the source locator.');
     if($day!==''&&(!preg_match('/^\d{4}-\d{2}-\d{2}$/D',$day)||!checkdate((int)substr($day,5,2),(int)substr($day,8,2),(int)substr($day,0,4))))travel_invalid('Invalid effective date.');
-    $host=parse_url($url,PHP_URL_HOST);
-    if(strlen($url)>2048||!filter_var($url,FILTER_VALIDATE_URL)||parse_url($url,PHP_URL_SCHEME)!=='https'||!$host||!str_contains($host,'.')||parse_url($url,PHP_URL_USER)!==null||filter_var($host,FILTER_VALIDATE_IP)||parse_url($url,PHP_URL_PORT)!==null)travel_invalid('Provide a direct public HTTPS source URL without credentials.');
+    require_once __DIR__.'/safety.php';
+    if($issue=travel_content_error($note,$loc,$url))travel_invalid($issue);
     if($fid!==''){
      $ok=false;
      foreach(json_decode(file_get_contents($root.'/rules.json'),true,128,JSON_THROW_ON_ERROR)['items'] as $row){

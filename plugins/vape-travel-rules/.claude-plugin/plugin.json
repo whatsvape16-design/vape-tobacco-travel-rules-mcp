@@ -1,7 +1,7 @@
 {
   "name": "vape-travel-rules",
-  "version": "1.0.1",
-  "description": "Compare vape, tobacco and nicotine customs rules, check travel routes and find official sources.",
+  "version": "1.1.0",
+  "description": "Research tobacco and nicotine travel restrictions and official sources. Non-commercial use only.",
   "author": {
     "name": "2MLVAPE",
     "url": "https://2mlvape.com/travel-api/connect/"
