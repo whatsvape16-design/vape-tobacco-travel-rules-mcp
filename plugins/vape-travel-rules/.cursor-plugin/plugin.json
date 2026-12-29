@@ -18,5 +18,7 @@
     "e-cigarettes",
     "regulations"
   ],
-  "displayName": "Vape & Tobacco Travel Rules"
+  "displayName": "Vape & Tobacco Travel Rules",
+  "logo": "assets/logo.png",
+  "mcpServers": "mcp.json"
 }
