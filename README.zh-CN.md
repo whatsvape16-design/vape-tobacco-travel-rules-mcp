@@ -61,3 +61,7 @@ claude mcp add --transport http --scope user travel-rules https://2mlvape.com/tr
 请先向用户展示原文链接和完整建议，获得明确批准后再传 `confirm_submit=true`。待审回执不会修改已发布法规。提交超时后避免重复发送。系统使用基于 IP 生成的标识限流。技术问题可在 GitHub Issues 提交脱敏复现步骤。法规纠错请走私有审核渠道。
 
 [开发、部署及测试说明](DEVELOPMENT.md)提供源码目录、运行依赖和非写入测试方法。仓库不含网站后台、私有审核数据、密钥或法规快照。
+
+## 许可证
+
+本仓库代码及文档按 [MIT](LICENSE) 授权。第三方法规、外部链接内容及站点单独提供的数据不在此授权范围内。

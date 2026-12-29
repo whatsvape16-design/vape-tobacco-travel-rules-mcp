@@ -69,3 +69,7 @@ Do not send identities, booking details, medical records or credentials. Confirm
 See [local setup and tests](DEVELOPMENT.md). The repository contains the PHP MCP handler, shared submission handler, connection page, client templates and integration tests. It excludes the WordPress administration site, private queue, runtime secrets and data snapshots. Hosted data may change independently of a code release.
 
 Report reproducible client bugs through [Issues](https://github.com/whatsvape16-design/2mlvape-travel-mcp/issues) with the client version and redacted steps. Use the private correction form for regulatory evidence. For changes, submit a focused pull request with test results. Do not include private data, credentials or live submissions.
+
+## License
+
+[MIT](LICENSE) covers the code and documentation in this repository. Third-party laws, linked materials and the separately hosted data are outside this grant.
